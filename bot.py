@@ -90,7 +90,7 @@ MAX_NET_USD_FRAC = 1.10
 MAX_ORDER_FRAC = 0.20           # one order that opens or adds (venue: 0.25)
 BASE_PAIR_FRAC = 0.38           # before ramp and volatility scaling
 TARGET_DAILY_VOL = 0.0030       # 0.30% a day is a normal major pair
-SIGNAL_THRESHOLD = 0.30         # |score| below this means stay flat
+SIGNAL_THRESHOLD = 0.22         # |score| below this means stay flat
 REBALANCE_BAND_FRAC = 0.04      # ignore target changes smaller than 4%
 STOP_LOSS = 0.0055              # adverse move from average cost
 TAKE_PROFIT = 0.0085            # favourable move from average cost
@@ -618,7 +618,7 @@ class Bot:
         self.state["fills_seen"] = fills
         threshold = SIGNAL_THRESHOLD
         if fills < 6 and now >= datetime(2026, 12, 30, tzinfo=timezone.utc):
-            threshold = 0.18  # activity floor: do not finish under 10 fills
+            threshold = 0.14  # activity floor: do not finish under 10 fills
         log(f"decision equity=${equity:,.2f} fills={fills} "
             f"threshold={threshold} positions="
             f"{ {s: p.get('qty') for s, p in positions.items()} }")

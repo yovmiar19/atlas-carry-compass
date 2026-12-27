@@ -25,7 +25,7 @@ for small, steady, positive days rather than big swings:
 - **Trend with a carry nudge, both directions.** A score in [-1, 1]
   blends a 24h/120h EMA gap with 24h and 72h momentum on hourly Kraken
   reference candles, each normalised by the pair's own volatility, plus
-  a small static carry tilt. Below |0.30| the bot stays flat, and a pair
+  a small static carry tilt. Below |0.22| the bot stays flat, and a pair
   that has already stretched more than 2.5 daily sigmas in 24h is not
   chased.
 - **Volatility-targeted size.** A pair moving twice as much as a normal
