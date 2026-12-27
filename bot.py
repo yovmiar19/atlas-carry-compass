@@ -43,6 +43,7 @@ Environment:
 
 from __future__ import annotations
 
+import gzip
 import json
 import math
 import os
@@ -325,10 +326,14 @@ def http_json(url: str, payload: dict | None = None,
     request = urllib.request.Request(
         url, data=data, method="GET" if payload is None else "POST",
         headers={"Accept": "application/json", "User-Agent": USER_AGENT,
+                 "Accept-Encoding": "gzip",
                  "Content-Type": "application/json", **(headers or {})},
     )
     with urllib.request.urlopen(request, timeout=timeout) as response:
-        return json.loads(response.read().decode())
+        body = response.read()
+        if response.headers.get("Content-Encoding") == "gzip":
+            body = gzip.decompress(body)
+        return json.loads(body.decode())
 
 
 @dataclass
@@ -341,7 +346,7 @@ class Venue:
 
     def get(self, path: str) -> dict:
         last: Exception | None = None
-        for attempt in range(3):
+        for attempt in range(5):
             try:
                 result = http_json(self.base + path, headers=self._headers())
                 return result if isinstance(result, dict) else {}
