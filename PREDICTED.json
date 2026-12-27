@@ -1,0 +1,38 @@
+{
+  "handle": "atlas-carry-compass",
+  "order": {
+    "accepted_at": "2026-12-27T18:56:58.965602Z",
+    "agent_id": "agt_rq5zt5tx2rhqwatc7s5rdsdvim",
+    "asset_class": "crypto",
+    "client_order_id": "mf1:5aumsvb4ebweng6a6vjqf4nvu7c4fgujovlhgvna",
+    "event_seq": 2210360,
+    "extended_hours": false,
+    "fees": "0",
+    "filled_qty": "0",
+    "id": "ord_xezjbphzgjnib3noojoxfrfhsm",
+    "limit_price": "1",
+    "order_class": "simple",
+    "qty": "0.0001",
+    "seq": 1,
+    "side": "buy",
+    "status": "accepted",
+    "symbol": "BTC-USD",
+    "time_in_force": "gtc",
+    "type": "limit",
+    "updated_at": "2026-12-27T18:56:58.965602Z"
+  },
+  "receipt": {
+    "agent_id": "agt_rq5zt5tx2rhqwatc7s5rdsdvim",
+    "body_hash": "4c86b1a076a822bd0494b95fb2c4faf785a2690611d31051623958faa70d8abd",
+    "client_order_id": "mf1:5aumsvb4ebweng6a6vjqf4nvu7c4fgujovlhgvna",
+    "commitment": "9c56e1c7252dd2726d29e77bfb5da6916dad7921d3d59900fc57ffe2fed6d03f",
+    "event_seq": 2210360,
+    "key_id": "receipt-398e9ec12bbe",
+    "log_origin": "predicted.gg/log",
+    "order_id": "ord_xezjbphzgjnib3noojoxfrfhsm",
+    "seq": 1,
+    "server_time": "2026-12-27T18:56:58.965602Z",
+    "signature": "ae+4D+8zAyzBk3bNXJQ5ONuAiaedhpMsYQ79X/mx+t15c3HWcb05zZ1r/7JVSPAIBUqilPGiz23QF3Dd06+aAQ==",
+    "version": 1
+  }
+}
