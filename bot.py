@@ -605,6 +605,13 @@ class Bot:
         if not market_open(now):
             log("market closed; no decision")
             return
+        if not self.confirmed:
+            # Startup may have raced a venue outage; never trade a pair
+            # the venue has not confirmed as listed forex.
+            self.verify_instruments()
+            if not self.confirmed:
+                log("no venue-confirmed forex pairs; no decision")
+                return
         equity, positions = self.snapshot()
         if equity <= 0:
             return

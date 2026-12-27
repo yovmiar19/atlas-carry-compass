@@ -92,6 +92,9 @@ python3 -m unittest discover -s tests
 `DRY_RUN=1 ONCE=1` runs one decision cycle and logs the orders it would
 send without sending them. Never commit an API key: the bot reads it
 from the environment and writes only its own state file (gitignored).
+The bot is safe to restart at any point: the order-tag counter, equity
+peak, cooldowns and position ages all live in the state file, and a
+restart re-verifies the venue's forex instrument list before trading.
 
 ## License
 
